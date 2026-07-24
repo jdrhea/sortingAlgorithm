@@ -1,7 +1,7 @@
 import random
 import pygame
 
-WIDTH, HEIGHT = 800, 400
+WIDTH, HEIGHT = 1600, 800
 BAR_COLOR = (100, 255, 0)
 BG_COLOR = (30, 30, 30)
 
@@ -11,11 +11,11 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Bubble Sort")
 clock = pygame.time.Clock()
 
-def createList(length):
-    for i in range(length):
-        element = random.randint(0,HEIGHT)
-        my_list.append(element)
-    print(my_list)
+
+length = 100
+my_list = [(HEIGHT/length)*i for i in range(length)]
+random.shuffle(my_list)
+print(my_list)
 
 
 def draw(screen, list):
@@ -23,10 +23,10 @@ def draw(screen, list):
     bar_width = WIDTH / len(list)
     for i in range(len(list)):
         value = list[i]
-        rect = (i * bar_width, HEIGHT-value, bar_width - 2, value)
+        rect = (i * bar_width, HEIGHT-value, bar_width - 1, value)
         pygame.draw.rect(screen, BAR_COLOR, rect)
     pygame.display.flip()
-
+switchDirection = False
 
 def sortList(list):
     for i in range(len(list)):
@@ -36,15 +36,19 @@ def sortList(list):
                 greater = list[i]
                 list[i+1] = greater
                 list[i] = less
-                print(my_list)
                 draw(screen, list)
                 clock.tick(60)
-
-
-createList(200)
-
-
-
+        switchDirection = True
+        if switchDirection:
+            for i in range(len(list) -2, 0, -1):
+                if list[i] < list[i-1]:
+                    less = list[i]
+                    greater = list[i-1]
+                    list[i-1] = less
+                    list[i] = greater
+                    draw(screen, list)
+                    clock.tick(60)
+            switchDirection = False
 
 running = True
 while running:
